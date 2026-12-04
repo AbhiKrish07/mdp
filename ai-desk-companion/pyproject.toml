@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["tests/backend"]
+pythonpath = [".", "services/simulator-api"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["node_modules", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E701", "E702", "E731", "E501"]

@@ -1,0 +1,16 @@
+{
+  "intents": 32,
+  "training_phrases": 10516,
+  "train_accuracy": 1.0,
+  "held_out_phrases": 30,
+  "held_out_accuracy": 0.9667,
+  "false_actions_on_chat": 0,
+  "misses": [
+    {
+      "text": "shut your left gripper",
+      "expected": "close_left",
+      "got": "open_left",
+      "confidence": 0.53
+    }
+  ]
+}

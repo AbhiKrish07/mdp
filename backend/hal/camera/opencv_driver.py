@@ -52,6 +52,9 @@ class OpenCVCameraDriver(BaseCameraDriver):
                 pass
             self.cap = None
 
+    def __del__(self) -> None:
+        self.stop()
+
     def is_available(self) -> bool:
         return self._running and self.cap is not None and self.cap.isOpened()
 

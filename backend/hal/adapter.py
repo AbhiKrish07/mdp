@@ -34,7 +34,7 @@ class UniversalHardwareAdapter:
         self.bus.connect()
 
         self.transport = get_transport()
-        self.camera = get_camera_driver(prefer_hardware=True, device_index=camera_index)
+        self.camera = get_camera_driver(prefer_hardware=False, device_index=camera_index)
         self.motion = get_motion_driver(chassis_type=chassis)
         self.servos = ServoController()
         self.display = WebEventDisplayDriver(event_bus=self.bus)

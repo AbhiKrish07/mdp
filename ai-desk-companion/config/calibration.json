@@ -1,0 +1,11 @@
+{
+  "_comment": "Per-servo trim for a physical build. offset_deg is added to the commanded angle by the serial adapter. min/max may only narrow the CAD travel. Reload with POST /api/calibration/reload.",
+  "joints": {
+    "left_shoulder": { "offset_deg": 0 },
+    "left_elbow": { "offset_deg": 0 },
+    "left_gripper": { "offset_deg": 0 },
+    "right_shoulder": { "offset_deg": 0 },
+    "right_elbow": { "offset_deg": 0 },
+    "right_gripper": { "offset_deg": 0 }
+  }
+}

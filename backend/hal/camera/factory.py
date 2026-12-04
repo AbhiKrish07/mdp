@@ -1,5 +1,4 @@
-"""Camera Factory: auto-selects physical OpenCV camera or falls back to Mock."""
-
+import os
 import logging
 from typing import Optional
 from .base import BaseCameraDriver
@@ -8,8 +7,14 @@ from .mock_driver import MockCameraDriver
 
 logger = logging.getLogger("CameraFactory")
 
-def get_camera_driver(prefer_hardware: bool = True, device_index: int = 0) -> BaseCameraDriver:
-    """Returns an active camera driver, trying physical camera first if requested."""
+def get_camera_driver(prefer_hardware: Optional[bool] = None, device_index: int = 0) -> BaseCameraDriver:
+    """Returns an active camera driver.
+    Defaults to MockCameraDriver to prevent hijacking local webcams,
+    unless ENABLE_PHYSICAL_CAMERA=1 or prefer_hardware=True is explicitly set.
+    """
+    if prefer_hardware is None:
+        prefer_hardware = os.getenv("ENABLE_PHYSICAL_CAMERA", "0").lower() in ("1", "true", "yes")
+
     if prefer_hardware:
         drv = OpenCVCameraDriver(device_index=device_index)
         if drv.start():
@@ -20,3 +25,4 @@ def get_camera_driver(prefer_hardware: bool = True, device_index: int = 0) -> Ba
     mock = MockCameraDriver()
     mock.start()
     return mock
+

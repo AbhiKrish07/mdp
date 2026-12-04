@@ -1,0 +1,49 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "api",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "services/simulator-api/run.py"
+      ],
+      "port": 8710
+    },
+    {
+      "name": "engineering",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@desk/engineering-dashboard"
+      ],
+      "port": 5280
+    },
+    {
+      "name": "companion",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@desk/user-companion"
+      ],
+      "port": 5281
+    },
+    {
+      "name": "cad",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8790",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "../AI_Desk_Companion_CAD_and_Motion_R1"
+      ],
+      "port": 8790
+    }
+  ]
+}

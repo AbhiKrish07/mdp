@@ -1,0 +1,61 @@
+{
+  "name": "ai-desk-companion",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt && npm install && npm run db:init",
+    "api": ".venv/bin/python services/simulator-api/run.py",
+    "dev": "concurrently -k -n eng,user \"npm run dev -w @desk/engineering-dashboard\" \"npm run dev -w @desk/user-companion\"",
+    "dev:all": "concurrently -k -n api,web \"npm run api\" \"npm run dev\"",
+    "db:init": ".venv/bin/python scripts/db.py init",
+    "db:reset": ".venv/bin/python scripts/db.py reset",
+    "mesh": "python3 -I scripts/build_robot_mesh.py",
+    "train": ".venv/bin/python training/train_router.py && .venv/bin/python training/build_llm.py",
+    "build": "npm run typecheck && npm run build -w @desk/engineering-dashboard && npm run build -w @desk/user-companion",
+    "preview": "concurrently -k \"npm run preview -w @desk/engineering-dashboard\" \"npm run preview -w @desk/user-companion\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "npx -y -p eslint@9 -p @eslint/js@9 -p typescript-eslint -p eslint-plugin-react-hooks@5 eslint apps packages tests && .venv/bin/ruff check .",
+    "format": "npx -y prettier@3 --write \"{apps,packages,tests}/**/*.{ts,tsx,css}\"",
+    "test": ".venv/bin/pytest -q && vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router": "^7.9.0",
+    "@tanstack/react-query": "^5.90.0",
+    "zustand": "^5.0.0",
+    "zod": "^3.25.0",
+    "motion": "^12.23.0",
+    "lucide-react": "^0.545.0",
+    "recharts": "^3.2.0",
+    "three": "^0.180.0",
+    "@react-three/fiber": "^9.3.0",
+    "@react-three/drei": "^10.7.0"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "typescript": "~5.8.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.180.0",
+    "@types/node": "^24.0.0",
+    "concurrently": "^9.2.0",
+    "vitest": "^3.2.0",
+    "jsdom": "^26.1.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.9.0",
+    "@playwright/test": "^1.56.0"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-darwin-arm64": "4.70.0"
+  }
+}
